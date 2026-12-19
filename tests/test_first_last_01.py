@@ -1,5 +1,4 @@
 from binary_search.first_last_01 import range_target
-import pytest
 
 def test_range_target():
     assert range_target([5, 7, 7, 8, 8, 10], 8) == [3, 4]
