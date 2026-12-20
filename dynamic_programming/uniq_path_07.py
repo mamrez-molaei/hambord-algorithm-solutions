@@ -3,9 +3,12 @@ def unique_paths_count(grid):
     rows = len(grid)
     cols = len(grid[0])
 
+    if grid[0][0] == 1 or grid[rows - 1][cols - 1] == 1:
+        return 0
+
     dp = []
 
-    #clone of grid into new dp for memory
+    # Initialize DP matrix
     for row in range(rows):
         new_row = []
 
@@ -14,8 +17,8 @@ def unique_paths_count(grid):
 
         dp.append(new_row)
 
-    if grid[0][0] == 0:
-        dp[0][0] = 1
+
+    dp[0][0] = 1
 
     #main algorithm
     for row in range(rows):
